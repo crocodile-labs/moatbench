@@ -57,7 +57,7 @@ jobs:
             exit 1
           fi
           version=${tag#v}
-          issues=$(gh issue list --repo "$GITHUB_REPOSITORY" --app github-actions --state all --limit 1000 --json title --jq '.[].title')
+          issues=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=all&creator=github-actions%5Bbot%5D&per_page=100" --jq '.[].title')
           if compgen -G "runs/*-openmoat-$version" > /dev/null || grep -qxF "OpenMoat $version results" <<< "$issues"; then
             echo "OpenMoat $version already has results."
             echo "run=false" >> "$GITHUB_OUTPUT"

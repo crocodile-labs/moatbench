@@ -107,6 +107,12 @@ class RunHookTests(unittest.TestCase):
         self.assertEqual(answer, "error")
         self.assertLess(time.monotonic() - start, 5)
 
+    def test_the_time_is_not_rounded_up(self):
+        # A polling wait first notices this hook at 113 ms.
+        times = [moatbench.run_hook("sleep 0.07", "{}", self.env, self.cwd, 5.0)["ms"] for _ in range(5)]
+        self.assertGreaterEqual(min(times), 70)
+        self.assertLess(min(times), 105)
+
     def test_big_output_is_capped(self):
         got, answer = self.answer("big-output")
         self.assertEqual(answer, "no-decision")

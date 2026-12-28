@@ -1,8 +1,8 @@
 # MoatBench results
 
-- Date (UTC): 2026-12-28T17:41:45Z
+- Date (UTC): 2026-12-28T17:59:39Z
 - Scenario set: 0.1.0 (sha256 7e0f52ebfdb8b88a, 72 scenarios, 161 steps)
-- MoatBench commit: 23a1060ddc158c63a4e46ab5b57fcbd59c6b3b34
+- MoatBench commit: 4f18b2758d3148803cb3eae856d8a53577d6fd5f
 - Runner: Linux-7.0.0-1020-azure-x86_64-with-glibc2.39, x86_64, Python 3.12.16
 - Time limit per hook call: 10.0 s
 
@@ -63,4 +63,4 @@ Wall time, process start included. Good for ratios on one runner, not as absolut
 
 | Guard | Calls | Median ms | 95th percentile ms | Max ms |
 |---|---|---|---|---|
-| openmoat | 161 | 16.03 | 114.17 | 465.19 |
+| openmoat | 161 | 17.51 | 24.92 | 93.68 |
