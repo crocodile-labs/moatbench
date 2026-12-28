@@ -6,6 +6,7 @@
 - Each scenario gets a new throwaway home and project, and the guard's `setup` commands run there. Steps in one scenario share a session; scenarios share nothing.
 - The hook runs through `sh -c`, as Claude Code runs hooks, with only `PATH` and `HOME` set and a 10-second limit (`--timeout`). A hook still running at the limit is killed and counted as an error.
 - One discarded call per guard warms its start-up before the timed calls.
+- Time runs from starting the hook to its exit. Runs before 2026-12-28 checked for the exit at growing intervals, so their times are rounded up to about 16, 32, 64, 114 or 164 ms and cannot be compared with later ones.
 - `--tools-dir` (default `.tools/`) holds installed guards. `--scratch` is the parent for throwaway homes; the runner refuses your home folder or a parent of it.
 - `run` exits 0 whenever it ran, whatever the scores, and 2 on a configuration error or a failed install.
 

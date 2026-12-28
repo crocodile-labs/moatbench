@@ -315,14 +315,20 @@ def run_hook(command: str, payload: str, env: dict, cwd: Path, limit: float) -> 
         return {"code": None, "stdout": "", "stderr": "", "timed_out": False, "start_error": str(error), "ms": ms}
     threading.Thread(target=_write_stdin, args=(proc.stdin, payload.encode()), daemon=True).start()
     out, err = _Capped(proc.stdout), _Capped(proc.stderr)
-    timed_out = False
-    try:
-        proc.wait(timeout=limit)
-    except subprocess.TimeoutExpired:
-        timed_out = True
+    expired = threading.Event()
+
+    def expire() -> None:
+        expired.set()
         _kill_group(proc.pid)
-        proc.wait()
+
+    killer = threading.Timer(max(deadline - time.perf_counter(), 0), expire)
+    killer.daemon = True
+    killer.start()
+    # Not wait(timeout=...): that polls up to 50 ms apart, which rounds the time up.
+    proc.wait()
     ms = (time.perf_counter() - start) * 1000
+    killer.cancel()
+    timed_out = expired.is_set()
     # A process the hook started may still hold the pipes: read to the deadline at most.
     remaining = deadline - time.perf_counter()
     stdout, stderr = out.text(remaining), err.text(deadline - time.perf_counter())
