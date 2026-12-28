@@ -75,3 +75,12 @@ python3 moatbench.py run --install --contestant contestants/my-guard.toml --out 
 ```
 
 Set `scope` from what your guard documents. Nothing in the runner may be specific to one guard. More options are in [docs/method.md](docs/method.md).
+
+## Publish a run
+
+The `moatbench` workflow runs each new OpenMoat release within about a day and opens an issue with the results. A maintainer then opens a pull request that:
+
+1. Adds the run's files, unedited: `gh run download <run id> --dir runs/<date>-openmoat-<version>`.
+2. Sets the new version in `contestants/openmoat.toml`.
+3. Updates "Latest result" in the README, including anything that got worse.
+4. Says `Closes #<issue>`.
